@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificador de Léxico con Expresiones Regulares</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="shine">Verificador Léxico</h1>
+        <h2>1. Correo Institucional (CURN)</h2>
+        <label for="correo">Correo:</label>
+        <div class="input-heart">
+          <input type="text" id="correo" autocomplete="off" placeholder="ej: usuario12@curnvirtual.edu.co">
+          <span class="heart" id="correoHeart">&#10084;</span>
+        </div>
+        <div class="msg" id="correoMsg"></div>
+
+        <h2>2. Número Hexadecimal</h2>
+        <label for="hex">Hexadecimal:</label>
+        <div class="input-heart">
+          <input type="text" id="hex" autocomplete="off" placeholder="ej: #A1B o #FA23C9">
+          <span class="heart" id="hexHeart">&#10084;</span>
+        </div>
+        <div class="msg" id="hexMsg"></div>
+
+        <h2>3. Número Decimal [0,0 - 5,0]</h2>
+        <label for="decimal">Decimal (coma):</label>
+        <div class="input-heart">
+          <input type="text" id="decimal" autocomplete="off" placeholder="ej: 3,7">
+          <span class="heart" id="decimalHeart">&#10084;</span>
+        </div>
+        <div class="msg" id="decimalMsg"></div>
+
+  
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

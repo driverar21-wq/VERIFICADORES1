@@ -1,0 +1,135 @@
+:root {
+    --lila: #b57edc;
+    --lila-dark: #7f5ca3;
+    --verde-ok: #65d68a;
+    --rojo-error: #ff6f91;
+    --anim-ok: okAnim 0.4s;
+    --anim-err: errAnim 0.4s;
+}
+body {
+    background: linear-gradient(135deg, #f3e6fa 0%, #e0c3fc 100%);
+    font-family: 'Segoe UI', sans-serif;
+    padding: 0;
+    margin: 0;
+    min-height: 100vh;
+    color: #2d2936;
+}
+.container {
+    max-width: 480px;
+    margin: 50px auto;
+    padding: 32px 24px 24px 24px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 6px 30px 0 #b57edc33;
+    border-top: 10px solid var(--lila);
+}
+h1 {
+    text-align: center;
+    color: var(--lila-dark);
+    margin-bottom: 6px;
+}
+h2 {
+    margin-top: 24px;
+    font-size: 1.1em;
+    color: var(--lila-dark);
+}
+label {
+    display: block;
+    margin: 18px 0 8px 0;
+    font-weight: 500;
+}
+.input-heart {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+input[type="text"] {
+    width: 100%;
+    padding: 13px 12px;
+    border: 2px solid #e0c3fc;
+    border-radius: 8px;
+    font-size: 1.1em;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #faf5fd;
+}
+input[type="text"].valid {
+    border-color: var(--verde-ok);
+    animation: var(--anim-ok);
+    background: #e8fcf2;
+}
+input[type="text"].invalid {
+    border-color: var(--rojo-error);
+    animation: var(--anim-err);
+    background: #ffe6ee;
+}
+@keyframes okAnim {
+    0% { box-shadow: 0 0 0 0 var(--verde-ok); }
+    90% { box-shadow: 0 0 0 12px #65d68a44; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes errAnim {
+    0% { box-shadow: 0 0 0 0 var(--rojo-error); }
+    90% { box-shadow: 0 0 0 12px #ff6f9144; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+.msg {
+    font-size: 0.95em;
+    margin-top: 5px;
+    min-height: 20px;
+    transition: color 0.2s;
+}
+.msg.valid {
+    color: var(--verde-ok);
+}
+.msg.invalid {
+    color: var(--rojo-error);
+}
+.footer {
+    text-align: center;
+    margin-top: 38px;
+    color: #b57edc;
+    font-size: 0.95em;
+}
+/* Lila Animation for titles */
+.shine {
+    background: linear-gradient(90deg, #b57edc 40%, #d6b1f5 60%, #b57edc 80%);
+    background-size: 200% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: shineAnim 2.2s infinite linear;
+}
+@keyframes shineAnim {
+    0% { background-position-x: 200%; }
+    100% { background-position-x: -100%; }
+}
+
+/* Corazoncito */
+.heart {
+    font-size: 1.6em;
+    transition: color 0.25s, filter 0.2s;
+    user-select: none;
+    filter: drop-shadow(0 1px 3px #dcd2ee77);
+    cursor: default;
+    color: #cccccc;
+}
+.heart.heart-valid {
+    color: var(--verde-ok);
+    filter: drop-shadow(0 0 4px #65d68a80);
+    animation: pulsoVerde 0.5s;
+}
+.heart.heart-invalid {
+    color: var(--rojo-error);
+    filter: drop-shadow(0 0 4px #ff6f9180);
+    animation: pulsoRojo 0.5s;
+}
+@keyframes pulsoVerde {
+    0% { transform: scale(1); }
+    60% { transform: scale(1.3);}
+    100% { transform: scale(1);}
+}
+@keyframes pulsoRojo {
+    0% { transform: scale(1); }
+    60% { transform: scale(1.3);}
+    100% { transform: scale(1);}
+}
